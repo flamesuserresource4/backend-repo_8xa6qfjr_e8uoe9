@@ -12,7 +12,7 @@ Model name is converted to lowercase for the collection name:
 """
 
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, List, Dict
 
 # Example schemas (replace with your own):
 
@@ -38,8 +38,21 @@ class Product(BaseModel):
     category: str = Field(..., description="Product category")
     in_stock: bool = Field(True, description="Whether product is in stock")
 
-# Add your own schemas here:
-# --------------------------------------------------
+# Recipe schema for the app
+class Recipe(BaseModel):
+    """
+    Recipes collection schema
+    Collection name: "recipe"
+    """
+    title: str = Field(..., description="Recipe title")
+    cuisine: Optional[str] = Field(None, description="Cuisine type")
+    servings: Optional[int] = Field(None, ge=1, description="Number of servings")
+    total_time: Optional[str] = Field(None, description="Total time e.g., '30 min'")
+    ingredients: List[str] = Field(default_factory=list, description="List of ingredients")
+    steps: List[str] = Field(default_factory=list, description="Step-by-step instructions")
+    tips: Optional[List[str]] = Field(default_factory=list, description="Extra tips")
+    nutrition: Optional[Dict[str, str]] = Field(default_factory=dict, description="Nutrition facts estimate")
+    image_url: Optional[str] = Field(None, description="Image URL for the recipe")
 
 # Note: The Flames database viewer will automatically:
 # 1. Read these schemas from GET /schema endpoint
